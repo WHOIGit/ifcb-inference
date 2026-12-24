@@ -98,6 +98,8 @@ ifcb-infer [OPTIONS] MODEL BINS [BINS ...]
                                        otherwise CSV.
 --cpuonly                              Force CPU inference even if CUDA or CoreML is available
 --notorch                              Use non-PyTorch data loader even if torch is installed
+--workers N                            Processes decoding bins in parallel (torch data loader only).
+                                       Default: up to 16, limited by the CPUs available
 --embeddings                           Also emit penultimate-layer embedding vectors (see Embeddings)
 --embeddings-only                      Emit only embeddings, skip the score CSV (implies --embeddings)
 --embeddings-outfile PATTERN           Embedding filename pattern. Same tokens as --outfile.

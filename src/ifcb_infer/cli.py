@@ -46,6 +46,12 @@ def argparse_init(parser=None):
         help="Force non-torch dataloader even if torch is available",
     )
     parser.add_argument(
+        "--workers",
+        type=int,
+        help="Processes decoding bins in parallel (torch dataloader only). "
+        "Default: up to 16, limited by the CPUs available",
+    )
+    parser.add_argument(
         "--cpuonly",
         action="store_true",
         help="Force CPU-only inference, disabling CUDA or CoreML even if available",
