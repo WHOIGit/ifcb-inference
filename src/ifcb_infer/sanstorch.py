@@ -16,11 +16,13 @@ from ifcb_infer.cli import (
 )
 from ifcb_infer.datasets import IfcbBinDataset, IfcbBinImageTransformer, MyDataLoader
 
+
 def available_cpu_count() -> int:
     try:
         return len(os.sched_getaffinity(0))
     except AttributeError:
         return os.cpu_count() or 1
+
 
 def main(args):
     providers = get_providers(args)
